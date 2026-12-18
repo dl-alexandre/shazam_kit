@@ -31,8 +31,11 @@ defmodule ShazamKit.MixProject do
 
   defp deps do
     [
-      {:req, "~> 0.5"},
-      {:jose, "~> 1.11"},
+      {:req, ">= 0.6.1 and < 1.0.0"},
+      {:jose, ">= 1.11.13 and < 2.0.0"},
+      # Enforce patched HTTP dependencies even when the host app keeps an older lock.
+      {:mint, "~> 1.12", runtime: false},
+      {:hpax, ">= 1.1.1 and < 2.0.0", runtime: false},
       {:bypass, "~> 2.1", only: :test},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
